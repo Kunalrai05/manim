@@ -216,3 +216,11 @@ def test_replace_submobject_with_existing_submobject(using_opengl_renderer):
     parent.replace_submobject(0, submobs[2])
 
     assert parent.submobjects == [submobs[2], submobs[1]]
+
+
+def test_stealthtip_opengl(using_opengl_renderer):
+    from manim import LEFT, RIGHT, Arrow, StealthTip
+
+    arrow = Arrow(LEFT, RIGHT, tip_shape=StealthTip)
+    assert isinstance(arrow.tip, StealthTip)
+    assert hasattr(arrow.tip, "data")
